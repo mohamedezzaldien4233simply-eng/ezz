@@ -1,0 +1,16 @@
+name: move-assets
+on: push
+permissions:
+  contents: write
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          mkdir -p img
+          for f in 444.gif PV.gif R.gif abou_me.webp about_me.jpeg about_me.jpg church_maadi.gif dfp.gif logo.jpg p.jpg pic.jpg polygonpharma.jpeg polygonpharma.mp4 rcl.gif sdc.jpeg sh.gif tc.png vp.gif; do git mv "$f" img/; done
+          git rm -f --ignore-unmatch VSWorkspaceState.json applicationhost.config slnx.sqlite .github/workflows/assets-fix.yml
+          git -c user.name=ezz-bot -c user.email=bot@users.noreply.github.com commit -am "Move images into img and remove VS Code leftovers"
+          git push
